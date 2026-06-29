@@ -16,9 +16,6 @@ height = 20.0
 script = ExtResource("1_gdh0h")
 player = NodePath(".")
 
-[node name="Lilguy" type="Sprite2D" parent="." unique_id=64670757]
-texture = ExtResource("2_foe4e")
-
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=1777323597]
 script = ExtResource("3_xk21n")
 
@@ -38,4 +35,8 @@ one_shot = true
 [node name="LilguyCollision" type="CollisionShape2D" parent="." unique_id=1538404048]
 shape = SubResource("CapsuleShape2D_iairh")
 
+[node name="Lilguy" type="Sprite2D" parent="." unique_id=64670757]
+texture = ExtResource("2_foe4e")
+
+[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
 [connection signal="timeout" from="SwordHitbox/SwordTimer" to="SwordHitbox" method="_on_sword_timer_timeout"]

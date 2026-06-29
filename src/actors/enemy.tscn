@@ -14,9 +14,6 @@ height = 20.0
 [node name="Enemy" type="CharacterBody2D" unique_id=2018811094]
 script = ExtResource("1_pdfo5")
 
-[node name="Lilguy" type="Sprite2D" parent="." unique_id=64670757]
-texture = ExtResource("2_pdfo5")
-
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=1777323597]
 
 [node name="Sword" type="Sprite2D" parent="SwordHitbox" unique_id=1058210818]
@@ -24,8 +21,14 @@ visible = false
 texture = ExtResource("3_frsag")
 
 [node name="SwordCollision" type="CollisionShape2D" parent="SwordHitbox" unique_id=499687842]
+visible = false
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_xk21n")
 
+[node name="Lilguy" type="Sprite2D" parent="." unique_id=64670757]
+texture = ExtResource("2_pdfo5")
+
 [node name="LilguyCollision" type="CollisionShape2D" parent="." unique_id=1538404048]
 shape = SubResource("CapsuleShape2D_iairh")
+
+[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]

@@ -13,3 +13,8 @@ func _physics_process(_delta):
 	# print(enemy_pathfind)
 	velocity = enemy_pathfind * speed
 	move_and_slide()
+
+
+
+func _on_sword_hitbox_body_entered(body: Node2D) -> void:
+	print("sword hit by: ", body.name)
