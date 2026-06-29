@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var player := $"../Player"
 
 @export var speed = 60
+@export var enemy_health = 120
 
 var enemy_pathfind
 
