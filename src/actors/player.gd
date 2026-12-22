@@ -9,3 +9,7 @@ func _physics_process(_delta):
 	if Input.is_action_pressed("player_run"):
 		velocity = input * (speed * 1.828)
 	move_and_slide()
+
+
+func _on_sword_hitbox_body_entered(body: Node2D) -> void:
+	body.take_damage(10)

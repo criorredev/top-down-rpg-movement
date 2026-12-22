@@ -7,11 +7,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xk21n"]
 size = Vector2(18, 8)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iairh"]
-radius = 5.0
-height = 20.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6awo"]
+size = Vector2(10, 20)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=2018811094]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_pdfo5")
 
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=1777323597]
@@ -29,6 +30,4 @@ shape = SubResource("RectangleShape2D_xk21n")
 texture = ExtResource("2_pdfo5")
 
 [node name="LilguyCollision" type="CollisionShape2D" parent="." unique_id=1538404048]
-shape = SubResource("CapsuleShape2D_iairh")
-
-[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
+shape = SubResource("RectangleShape2D_g6awo")

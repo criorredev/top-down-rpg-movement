@@ -15,7 +15,6 @@ func _input(event):
 		mouse_pos = get_global_mouse_position()
 		player_pos = global_position
 		attack_direction = Vector2(mouse_pos.x - player_pos.x, mouse_pos.y - player_pos.y).normalized()
-		print(attack_direction.angle())
 		rotation = attack_direction.angle() + 4.71
 		position = attack_direction * 15
 
